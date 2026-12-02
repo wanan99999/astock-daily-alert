@@ -1,21 +1,21 @@
 {
- "updated": "2026-11-30 17:08",
+ "updated": "2026-12-02 18:05",
  "board": {
   "id": "star",
   "name": "科创板风险预警",
   "index_name": "科创综指",
   "index_eod": "sh000680"
  },
- "latest_date": "2026-11-30",
+ "latest_date": "2026-12-02",
  "latest": {
-  "date": "2026-11-30",
-  "idx_close": 1590.54,
-  "idx_ret": 6.76,
-  "pct_above_ma10": 95.3,
-  "pct_above_ma5": 99.4,
-  "pct_rsi_lt40": 4.7,
-  "pct_up": 98.4,
-  "n": 618,
+  "date": "2026-12-02",
+  "idx_close": 1580.02,
+  "idx_ret": -0.66,
+  "pct_above_ma10": 93.7,
+  "pct_above_ma5": 96.1,
+  "pct_rsi_lt40": 6.8,
+  "pct_up": 47.5,
+  "n": 619,
   "bottoming": false,
   "crash": false,
   "detail": {
@@ -25,17 +25,17 @@
      [
       "① 处于预警区（近4日曾 收盘/MA10−1 ≤ −5%）",
       true,
-      "dev10 +11.1%"
+      "dev10 +9.9%"
      ],
      [
       "② MACD柱见谷回升（今柱 > 昨柱）",
       true,
-      "MACD 34.9（昨 8.8）"
+      "MACD 49.2（昨 34.9）"
      ],
      [
       "③ KDJ-K勾头向上（今K > 昨K）",
       true,
-      "K 55.4（昨 33.8）"
+      "K 68.2（昨 55.4）"
      ],
      [
       "④ 首次确认（昨日未同时成立，起涨首日建首仓40–50%）",
@@ -47,7 +47,7 @@
      [
       "深超卖·加仓（RSI<35 且 K<20 → 仓位加至70–100%）",
       false,
-      "RSI 55.2 · K 55.4"
+      "RSI 54.4 · K 68.2"
      ]
     ],
     "ok": false
@@ -61,32 +61,32 @@
        [
         "科创综指仍高于MA10",
         true,
-        "收盘 1590.5 · MA10 1431.2"
+        "收盘 1580.0 · MA10 1437.6"
        ],
        [
         "RSI ≥ 62",
         false,
-        "RSI 55.2"
+        "RSI 54.4"
        ],
        [
         "MACD为正且衰减至0–10且较前一日下降",
         false,
-        "MACD 34.9（前 8.8）"
+        "MACD 49.2（前 34.9）"
        ],
        [
         "KDJ K < D",
         false,
-        "K 55.4 · D 36.7"
+        "K 68.2 · D 47.2"
        ],
        [
         "站上MA10个股占比 ≤ 50%",
         false,
-        "95.3%"
+        "93.7%"
        ],
        [
         "当日上涨个股占比 ≤ 35%",
         false,
-        "98.4%"
+        "47.5%"
        ]
       ],
       "ok": false
@@ -5181,6 +5181,18 @@
    "pct_rsi_lt40": 4.7,
    "pct_up": 98.4,
    "n": 618,
+   "bottoming": false,
+   "crash": false
+  },
+  {
+   "date": "2026-12-02",
+   "idx_close": 1580.02,
+   "idx_ret": -0.66,
+   "pct_above_ma10": 93.7,
+   "pct_above_ma5": 96.1,
+   "pct_rsi_lt40": 6.8,
+   "pct_up": 47.5,
+   "n": 619,
    "bottoming": false,
    "crash": false
   }
