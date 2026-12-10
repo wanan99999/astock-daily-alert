@@ -6,6 +6,9 @@ static file with no fetch / CORS dependencies.
 """
 import os
 import json
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ui_extra  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -22,6 +25,7 @@ def render():
     except Exception:
         ratio = "null"
     html = TEMPLATE.replace("/*__DATA__*/", payload).replace("/*__RATIO__*/", ratio)
+    html = ui_extra.apply(html)
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
     print("index.html written,", len(sig["history"]), "days, latest", sig["latest_date"])

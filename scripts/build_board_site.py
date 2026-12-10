@@ -9,6 +9,7 @@ ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 sys.path.insert(0, HERE)
 import boards as B  # noqa: E402
+import ui_extra  # noqa: E402
 
 
 def payload(board_id):
@@ -23,6 +24,7 @@ def payload(board_id):
 def render(board_id):
     p = payload(board_id)
     html = TEMPLATE.replace("/*__DATA__*/", json.dumps(p, ensure_ascii=False))
+    html = ui_extra.apply(html)
     out = os.path.join(ROOT, B.BOARDS[board_id]["page"])
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
