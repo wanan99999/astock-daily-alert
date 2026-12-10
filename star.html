@@ -129,7 +129,149 @@ tbody tr:hover td{background:rgba(59,130,246,.08)}
 .typ .tname{font-size:12.5px}
 .card h2{gap:10px;align-items:flex-start}
 .card h2 .cnt{white-space:nowrap;flex:none;padding-top:2px}
+
+/* ===== 仿「收盘复盘」网站风格 ===== */
+:root{
+  --bg:#f4f1ea; --panel:#fffdf8; --panel2:#efe9dd; --line:#e4ddcf;
+  --txt:#16181d; --sub:#6f727a; --ink-2:#4a4e57;
+  --red:#d1352f; --redbg:rgba(209,53,47,.09); --green:#0d9152; --greenbg:rgba(13,145,82,.10);
+  --amber:#b26a00; --amberbg:rgba(178,106,0,.10); --blue:#1f4f9a; --bluebg:rgba(31,79,154,.09);
+  --navy:#182c4f; --navy-ink:#f5f3ee;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --numf:"Barlow Semi Condensed","Noto Sans SC",system-ui,sans-serif;
+  --mono:var(--numf);
+  --shadow:0 1px 0 rgba(22,24,29,.04),0 8px 24px -16px rgba(22,24,29,.18);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1216; --panel:#161a20; --panel2:#20252c; --line:#2a2f37; --txt:#eceae4; --sub:#8f939b; --ink-2:#b7b9bf;
+  --red:#ff5f58; --redbg:rgba(255,95,88,.12); --green:#2fc27f; --greenbg:rgba(47,194,127,.12);
+  --amber:#f0a83a; --amberbg:rgba(240,168,58,.12); --blue:#86aef0; --bluebg:rgba(134,174,240,.12);
+  --navy:#0b1526; --navy-ink:#eceae4; --shadow:none; color-scheme:dark}}
+body{font-family:var(--sans);line-height:1.7}
+::selection{background:rgba(31,79,154,.2)}
+/* 深蓝报头 */
+.mast{display:block;margin:0;background:var(--navy);color:var(--navy-ink);position:sticky;top:0;z-index:20}
+.mast-in{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.mast .brand{font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:.06em;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.mast .mark{width:10px;height:10px;border-radius:2px;background:linear-gradient(135deg,#d1352f 50%,#0d9152 50%)}
+.mast .nav{margin:0 0 0 auto;gap:4px;flex-wrap:nowrap}
+.mast .nav a{background:none;border:0;color:rgba(245,243,238,.78);padding:5px 10px;border-radius:999px;font-size:13.5px}
+.mast .nav a:hover{color:#fff}
+.mast .nav a.on{background:var(--navy-ink);color:var(--navy);font-weight:600}
+@media(max-width:400px){.mast .brand{font-size:17px}.mast .nav a{padding:5px 8px}}
+/* 头条 */
+.wrap{padding-top:22px}
+.lead{padding-bottom:16px;border-bottom:2px solid var(--txt);margin-bottom:22px}
+.lead header{display:block;margin:0}
+.lead .updated{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:13px;color:var(--ink-2)}
+.lead .updated::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sub);box-shadow:0 0 0 4px var(--panel2);flex:none}
+.lead.hot .updated::before{background:var(--red);box-shadow:0 0 0 4px var(--redbg)}
+.lead h1{font-family:var(--serif);font-weight:900;font-size:clamp(28px,7vw,40px);line-height:1.22;margin:10px 0 2px;letter-spacing:.01em}
+.lead.hot h1{color:var(--red)}
+.lead .h1-sub{font-size:14px;color:var(--ink-2);margin:0 0 6px}
+.idx{margin:14px 0 0}
+.idx .ix-n{font-size:12.5px}
+.idx .ix-v{font-family:var(--numf);font-size:38px;font-weight:700;letter-spacing:0;line-height:1.1}
+.idx .ix-r{font-family:var(--numf);font-size:15px;font-weight:600;padding:1px 10px;border-radius:999px;background:var(--panel2)}
+.idx .ix-r.pos{background:var(--redbg)} .idx .ix-r.neg{background:var(--greenbg)}
+/* 卡片 */
+.card,.rt,.method{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow)}
+.card{border-radius:14px}
+.card h2{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.02em}
+.card h2 .cnt{font-family:var(--numf);font-size:14px;font-weight:600}
+.status{font-size:22px}
+.status .dot{width:10px;height:10px}
+.on-neutral .dot{box-shadow:0 0 0 4px var(--panel2)}
+.on-green .dot{box-shadow:0 0 0 4px var(--greenbg)}
+.on-red .dot{box-shadow:0 0 0 4px var(--redbg)}
+.on-amber .dot{box-shadow:0 0 0 4px var(--amberbg)}
+.on-blue .dot{box-shadow:0 0 0 4px var(--bluebg)}
+.ck{border-color:var(--line);background:var(--panel2)}
+.cond li.y .ck{color:#fff}
+.cond li{border-color:var(--line)}
+.thr{background:var(--txt)}
+.track{background:var(--panel2)}
+.auxpill{background:var(--panel2);border-color:transparent}
+.auxpill .auxlab{color:var(--sub)}
+.auxpill.on{background:var(--amberbg)}
+.auxmk{background:var(--panel2)}
+.auxmk.c{border-color:var(--amber)}
+.t-watch{background:var(--bluebg);color:var(--blue)}
+.t-none{color:var(--sub)}
+.typ .tname{font-weight:600}
+/* 区块标题 */
+.section h3{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:.02em;margin-bottom:14px}
+.section h3 .hint{font-family:var(--sans);font-size:12.5px}
+.rt h4{font-family:var(--serif);font-size:16px}
+.rt .big b{font-family:var(--numf);font-size:30px;font-weight:700}
+.zone{background:var(--panel2);border-color:transparent}
+.zone.lo{border-color:transparent} .zone.hi{border-color:transparent}
+.rt svg .ax{fill:var(--sub);font-family:var(--numf)}
+/* 表格 */
+.scroll{border-color:var(--line);background:var(--panel)}
+table{font-family:var(--numf);font-size:13.5px}
+th{background:var(--panel);font-family:var(--sans);font-size:12px}
+tbody tr:nth-child(even) td{background:rgba(22,24,29,.018)}
+tbody tr:hover td{background:var(--bluebg)}
+.tag{border-radius:999px;font-family:var(--sans)}
+.method code{color:var(--blue)}
+footer{color:var(--sub)}
+
+/* ---- 第二稿：头条改成「两个信号离触发多远」 ---- */
+.lead2{padding:2px 0 18px;border-bottom:2px solid var(--txt);margin-bottom:22px}
+.lead2 .ey{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--ink-2)}
+.lead2 .ey .dot2{width:7px;height:7px;border-radius:50%;background:var(--sub);box-shadow:0 0 0 4px var(--panel2)}
+.lead2.hot .ey .dot2{background:var(--red);box-shadow:0 0 0 4px var(--redbg)}
+.lead2 .ey b{font-family:var(--numf);font-size:15px;color:var(--txt);font-weight:600}
+.lead2 h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,8vw,44px);line-height:1.2;margin:10px 0 14px}
+.lead2.hot h1{color:var(--red)} .lead2.good h1{color:var(--green)}
+.meters{display:grid;gap:10px}
+.mt{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;align-items:center;gap:12px;color:var(--txt);text-decoration:none}
+.mt:hover .mt-n{color:var(--blue)}
+.mt-n{font-family:var(--serif);font-weight:700;font-size:16px}
+.mt-seg{display:flex;gap:4px} .mt-seg i{flex:1;height:12px;border-radius:3px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+.mt-seg i.y{box-shadow:none}
+.mt.crash .mt-seg i.y{background:var(--red)} .mt.bot .mt-seg i.y{background:var(--green)}
+.mt-v{font-family:var(--numf);font-size:22px;font-weight:700;white-space:nowrap} .mt-v small{font-family:var(--sans);font-size:12px;color:var(--sub);font-weight:400;margin-left:2px}
+.mt-sub{grid-column:2 / -1;font-size:12px;color:var(--sub);margin-top:-6px}
+.lastsig{margin:14px 0 0;font-size:13.5px;color:var(--ink-2)} .lastsig b{color:var(--txt)}
+.wrap > header,.wrap > .idx{display:none}
+.card > .segs,.card h2 .cnt{display:none}
+.card .status{font-size:15px;font-weight:600;display:inline-flex;padding:2px 12px 2px 10px;border-radius:999px;background:var(--panel2);margin:-2px 0 6px}
+.card .status.on-green{background:var(--greenbg)} .card .status.on-red{background:var(--redbg)} .card .status.on-amber{background:var(--amberbg)} .card .status.on-blue{background:var(--bluebg)}
+.card .status .dot{width:8px;height:8px;box-shadow:none}
+.sigleg .note{color:var(--sub)}
+/* ---- 信号回看 ---- */
+.sigsec{margin-top:30px}
+.sigsec h3 .hint{font-family:var(--sans)}
+.sigbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;box-shadow:var(--shadow)}
+.sigleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.sigleg span{display:inline-flex;align-items:center;gap:6px}
+.sigleg .k{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent}
+.sigleg .k.c{border-top:8px solid var(--red)} .sigleg .k.b{border-bottom:8px solid var(--green)}
+.sigsvg{position:relative} .sigsvg svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.sigsvg .ln{fill:none;stroke:var(--navy);stroke-width:1.5}
+@media (prefers-color-scheme:dark){.sigsvg .ln{stroke:var(--blue)}}
+.sigsvg .g{stroke:var(--line);stroke-width:1} .sigsvg .ax{fill:var(--sub);font-size:11px;font-family:var(--numf)}
+.sigsvg .mc{fill:var(--red)} .sigsvg .mb{fill:var(--green)}
+.sigsvg .cx{stroke:var(--sub);stroke-width:1;stroke-dasharray:3 3}
+.sigtip{position:absolute;top:0;pointer-events:none;background:var(--txt);color:var(--bg);font-size:12px;line-height:1.5;padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translateX(-50%)}
+.sigtip b{font-family:var(--numf);font-size:13px}
+.episodes{list-style:none;margin:10px 0 0;padding:0}
+.episodes li{display:grid;grid-template-columns:5.6em minmax(0,1fr) 4.6em 4.6em;gap:8px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.episodes li.h{font-size:12px;color:var(--sub);padding:4px 0;border-top:0}
+.episodes .d{font-family:var(--numf);font-size:15px;font-weight:600}
+.episodes .t{display:inline-flex;align-items:center;gap:6px}
+.episodes .t i{width:8px;height:8px;border-radius:2px;flex:none} .episodes .t i.c{background:var(--red)} .episodes .t i.b{background:var(--green)}
+.episodes .r{font-family:var(--numf);font-size:15px;font-weight:600;text-align:right}
+.episodes .na{color:var(--sub);font-weight:400}
+.sigsum{font-size:13px;color:var(--ink-2);margin:10px 0 2px;display:grid;gap:2px}
+.sigsum b{color:var(--txt);font-family:var(--numf);font-size:15px}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
 </head>
 <body>
 <div class="wrap">
@@ -279,6 +421,99 @@ $('#footer').innerHTML='数据来源：akshare / 东方财富·新浪 · 每交�
     q('.track',row).insertAdjacentHTML('beforeend','<i class="thr" style="left:calc('+t+'% - 1px)"></i>');
     row.insertAdjacentHTML('beforeend','<div class="thr-l"><span></span><span style="margin-right:calc('+(100-t)+'% - 2.2em)">阈值 '+t+'%</span></div>');
   });
+})();
+</script>
+<script>
+(function(){
+  var q=function(s,r){return (r||document).querySelector(s)}, qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var wrap=q('.wrap'), nav=q('.nav'); if(!wrap||!nav||typeof DATA==='undefined') return;
+  /* 深蓝报头 */
+  var mast=document.createElement('header'); mast.className='mast';
+  mast.innerHTML='<div class="mast-in"><span class="brand"><span class="mark" aria-hidden="true"></span>风险预警</span></div>';
+  mast.firstChild.appendChild(nav); document.body.insertBefore(mast,wrap);
+  qa('a',nav).forEach(function(a){a.textContent=a.textContent.replace(/^A股/,'')});
+  var L=DATA.latest, H=DATA.history, board=!!DATA.board;
+  var idxName=board?DATA.board.index_name:'上证指数';
+  var isBot=function(x){return x.bottoming==='robust'||x.bottoming===true};
+  /* 每张卡离触发多远：取满足条数最多的那组条件 */
+  function meter(card){
+    if(!card) return null;
+    if(card.id==='botCard'&&!board){
+      var c=[L.idx_ret<=-0.5, L.pct_rsi_lt35>=40, L.pct_k_lt30>=60];
+      return {y:c, sub:'当日跌≥0.5% · RSI<35 占比≥40%（现 '+L.pct_rsi_lt35+'%）· K<30 占比≥60%（现 '+L.pct_k_lt30+'%）'};
+    }
+    var best=null;
+    qa('ul.cond',card).forEach(function(ul){
+      if(ul.closest('#botExtras')) return;
+      var lis=qa('li',ul), y=lis.map(function(li){return li.classList.contains('y')});
+      var n=y.filter(Boolean).length, typ=ul.closest('.typ'), nm=typ?q('.tname span',typ):null;
+      if(!best||n/y.length>best.n/best.y.length) best={y:y,n:n,sub:nm?'最接近的一型：'+nm.textContent:''};
+    });
+    return best;
+  }
+  var cc=q('#crashCard'), bc=q('#botCard');
+  var crashOn=L.crash===true, botOn=isBot(L), watch=L.bottoming==='watching';
+  function mtHtml(cls,name,m,href){
+    if(!m) return '';
+    var n=m.y.filter(Boolean).length;
+    return '<a class="mt '+cls+'" href="'+href+'"><span class="mt-n">'+name+'</span><span class="mt-seg">'+
+      m.y.map(function(v){return '<i class="'+(v?'y':'')+'"></i>'}).join('')+'</span><span class="mt-v">'+n+' / '+m.y.length+'<small>条</small></span>'+
+      (m.sub?'<span class="mt-sub">'+m.sub+'</span>':'')+'</a>';
+  }
+  /* 最近一次信号 */
+  function after(i,k){return (i+k<H.length)?(H[i+k].idx_close/H[i].idx_close-1)*100:null}
+  var last=-1; for(var i=H.length-1;i>=0;i--){ if(H[i].crash||isBot(H[i])){last=i;break;} }
+  var fmt=function(v){return v==null?'—':(v>0?'+':'')+v.toFixed(1)+'%'};
+  var cl=function(v){return v==null?'na':v>0?'pos':v<0?'neg':''};
+  var md=function(s){return +s.slice(5,7)+'月'+(+s.slice(8,10))+'日'};
+  var eps=[]; var prevC=-9, prevB=-9;
+  H.forEach(function(x,i){
+    if(x.crash){ if(i-prevC>3) eps.push({i:i,t:'c'}); prevC=i; }
+    if(isBot(x)){ if(i-prevB>3) eps.push({i:i,t:'b'}); prevB=i; }
+  });
+  var lastTxt='', le=eps[eps.length-1];
+  if(le){ var k=H.length-1-le.i;
+    lastTxt='最近一次信号：<b>'+md(H[le.i].date)+' '+(le.t==='c'?'大跌预警':'筑底提醒')+'</b>，'+(k?'之后 '+k+' 个交易日'+idxName+' <b class="'+cl(after(le.i,k))+'">'+fmt(after(le.i,k))+'</b>':'就是今天')+'。'; }
+  var head=crashOn?'大跌预警触发':botOn?'筑底提醒触发':watch?'筑底确认观察中':'今天没有预警';
+  var lead=document.createElement('section'); lead.className='lead2'+(crashOn?' hot':botOn?' good':'');
+  var wd='日一二三四五六'[new Date(L.date+'T12:00:00').getDay()];
+  lead.innerHTML='<div class="ey"><span class="dot2"></span>'+md(L.date)+' 周'+wd+' 收盘 · '+idxName+' <b>'+L.idx_close+'</b> <span class="'+cl(L.idx_ret)+'">'+(L.idx_ret>0?'+':'')+L.idx_ret.toFixed(2)+'%</span></div>'+
+    '<h1>'+head+'</h1><div class="meters">'+mtHtml('crash','大跌预警',meter(cc),'#crashCard')+mtHtml('bot','筑底提醒',meter(bc),'#botCard')+'</div>'+
+    (lastTxt?'<p class="lastsig">'+lastTxt+'</p>':'');
+  wrap.insertBefore(lead,wrap.firstChild);
+  document.title=head+' · '+(board?DATA.board.name:'A股风险预警');
+  /* 信号回看 */
+  var W=Math.max(300,Math.round((q('.cards')||wrap).getBoundingClientRect().width)-30),Ht=Math.round(W*.52)+30,pl=38,pr=6,pt=14,pb=22, cs=H.map(function(x){return x.idx_close});
+  var lo=Math.min.apply(null,cs), hi=Math.max.apply(null,cs), pad=(hi-lo)*.08; lo-=pad; hi+=pad;
+  var X=function(i){return pl+(W-pl-pr)*i/(H.length-1)}, Y=function(v){return pt+(Ht-pt-pb)*(1-(v-lo)/(hi-lo))};
+  var path=cs.map(function(v,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)}).join('');
+  var grid='', raw=(hi-lo)/4, e10=Math.pow(10,Math.floor(Math.log10(raw))), step=[1,2,2.5,5,10].map(function(m){return m*e10}).filter(function(v){return v>=raw})[0]; var g0=Math.ceil(lo/step)*step;
+  var ticks=[]; for(var v=g0; v<=hi; v+=step) ticks.push(v);
+  ticks.forEach(function(v){grid+='<line class="g" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="ax" x="'+(pl-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+Math.round(v)+'</text>'});
+  var seen={}; H.forEach(function(x,i){ var m=x.date.slice(0,7); if(!seen[m]&&(+m.slice(5)%3===1)){ seen[m]=1; grid+='<text class="ax" x="'+X(i)+'" y="'+(Ht-4)+'" text-anchor="middle">'+(m.slice(5)==='01'?m.slice(0,4):+m.slice(5)+'月')+'</text>'; } });
+  var mk=''; H.forEach(function(x,i){
+    if(x.crash){ var a=X(i),b=Y(x.idx_close)-6; mk+='<path class="mc" d="M'+(a-4.5)+' '+(b-8)+'h9l-4.5 8z"/>'; }
+    if(isBot(x)){ var a2=X(i),b2=Y(x.idx_close)+6; mk+='<path class="mb" d="M'+(a2-4.5)+' '+(b2+8)+'h9l-4.5 -8z"/>'; }
+  });
+  var cntC=eps.filter(function(e){return e.t==='c'}), cntB=eps.filter(function(e){return e.t==='b'});
+  var fell=cntC.filter(function(e){var r=after(e.i,5);return r!=null&&r<0}).length, cC5=cntC.filter(function(e){return after(e.i,5)!=null}).length;
+  var rose=cntB.filter(function(e){var r=after(e.i,20);return r!=null&&r>0}).length, cB20=cntB.filter(function(e){return after(e.i,20)!=null}).length;
+  var rows=eps.slice(-8).reverse().map(function(e){var x=H[e.i], r5=after(e.i,5), r20=after(e.i,20);
+    return '<li><span class="d">'+x.date.slice(2).replace(/-/g,'/')+'</span><span class="t"><i class="'+e.t+'"></i>'+(e.t==='c'?'大跌预警':'筑底提醒')+'</span><span class="r '+cl(r5)+'">'+fmt(r5)+'</span><span class="r '+cl(r20)+'">'+fmt(r20)+'</span></li>'}).join('');
+  var sec=document.createElement('div'); sec.className='section sigsec';
+  sec.innerHTML='<h3>信号回看 <span class="hint">（'+H[0].date.slice(0,7).replace('-','年')+'月以来，'+idxName+'收盘价）</span></h3><div class="sigbox">'+
+    '<div class="sigleg"><span><i class="k c"></i>大跌预警 '+cntC.length+' 次</span><span><i class="k b"></i>筑底提醒 '+cntB.length+' 次</span><span class="note">连续几天的信号算一次</span></div>'+
+    '<div class="sigsvg"><svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+idxName+'走势和历次信号">'+grid+'<path class="ln" d="'+path+'"/>'+mk+'<line class="cx" id="sigcx" y1="'+pt+'" y2="'+(Ht-pb)+'" visibility="hidden"/></svg><div class="sigtip" id="sigtip" hidden></div></div>'+
+    '<p class="sigsum"><span>大跌预警之后 5 个交易日'+idxName+'下跌：<b>'+fell+' / '+cC5+'</b> 次</span><span>筑底提醒之后 20 个交易日'+idxName+'上涨：<b>'+rose+' / '+cB20+'</b> 次</span></p>'+
+    '<ol class="episodes"><li class="h"><span>日期</span><span>信号</span><span style="text-align:right">之后5日</span><span style="text-align:right">之后20日</span></li>'+rows+'</ol></div>';
+  var after1=q('#ratioSec')||q('.cards'); after1.parentNode.insertBefore(sec,(q('.cards')).nextSibling);
+  var svg=q('.sigsvg svg'), tip=q('#sigtip'), cx=q('#sigcx');
+  function show(ev){ var r=svg.getBoundingClientRect(), px=(ev.clientX-r.left)/r.width*W; var i=Math.round((px-pl)/(W-pl-pr)*(H.length-1)); if(i<0||i>=H.length){hide();return;}
+    var x=H[i]; cx.setAttribute('x1',X(i)); cx.setAttribute('x2',X(i)); cx.setAttribute('visibility','visible');
+    tip.hidden=false; tip.style.left=Math.min(Math.max(X(i)/W*r.width,60),r.width-60)+'px';
+    tip.innerHTML=x.date+' · <b>'+x.idx_close+'</b>'+(x.crash?' · 大跌预警':'')+(isBot(x)?' · 筑底提醒':''); }
+  function hide(){tip.hidden=true; cx.setAttribute('visibility','hidden');}
+  svg.addEventListener('pointermove',show); svg.addEventListener('pointerleave',hide);
 })();
 </script>
 </body>

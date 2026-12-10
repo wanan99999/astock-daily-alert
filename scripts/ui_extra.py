@@ -107,4 +107,6 @@ def apply(html):
     """把额外样式放到 </style> 前、脚本放到 </body> 前。"""
     html = html.replace("</style>", EXTRA_CSS + "</style>", 1)
     i = html.rfind("</body>")
-    return html[:i] + "<script>" + EXTRA_JS + "</script>\n" + html[i:]
+    html = html[:i] + "<script>" + EXTRA_JS + "</script>\n" + html[i:]
+    import ui_review  # 2026-12-09 第二次美化（复盘风格 + 信号回看），见 ui_review.py
+    return ui_review.apply(html)
