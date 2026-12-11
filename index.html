@@ -300,6 +300,14 @@ footer{color:var(--sub)}
 .episodes .na{color:var(--sub);font-weight:400}
 .sigsum{font-size:13px;color:var(--ink-2);margin:10px 0 2px;display:grid;gap:2px}
 .sigsum b{color:var(--txt);font-family:var(--numf);font-size:15px}
+/* ---- 2026-12-11 字号自适应：窄屏 / 手机调大字体时不再冲出边框 ---- */
+.cond li{flex-wrap:wrap;row-gap:4px}
+.cond li .cl{flex:1 1 11em;min-width:0}
+.cond li .cur{margin-left:auto;max-width:100%;white-space:normal}
+.mt{grid-template-columns:auto minmax(0,1fr) auto}
+.mt-n{white-space:nowrap}
+.episodes li{grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:10px}
+.episodes .t{white-space:nowrap}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
