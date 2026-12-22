@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-22 01:09",
+ "updated": "2026-12-22 23:18",
  "board": {
   "id": "chinext",
   "name": "创业板指风险预警",
   "index_name": "创业板指",
   "index_eod": "sz399006"
  },
- "latest_date": "2026-12-21",
+ "latest_date": "2026-12-22",
  "latest": {
-  "date": "2026-12-21",
-  "idx_close": 2365.32,
-  "idx_ret": 1.15,
-  "pct_above_ma10": 80.8,
-  "pct_above_ma5": 80.3,
-  "pct_rsi_lt40": 3.0,
-  "pct_up": 91.8,
+  "date": "2026-12-22",
+  "idx_close": 2284.84,
+  "idx_ret": -3.4,
+  "pct_above_ma10": 52.9,
+  "pct_above_ma5": 45.4,
+  "pct_rsi_lt40": 6.3,
+  "pct_up": 15.5,
   "n": 1409,
   "bottoming": false,
   "crash": false,
@@ -25,29 +25,29 @@
      [
       "① KDJ金叉（当日K>D 且 昨日K≤D）",
       false,
-      "今 K52.2/D42.7 · 昨 K41.3/D38.0"
+      "今 K40.2/D41.9 · 昨 K52.2/D42.7"
      ],
      [
       "② 近6日曾超卖（J<0 或 K<20）",
       false,
-      "J 71.3 · K 52.2"
+      "J 36.8 · K 40.2"
      ],
      [
       "③ 收盘站上MA5",
-      true,
-      "收盘 2365.3 · MA5 2344.4"
+      false,
+      "收盘 2284.8 · MA5 2336.8"
      ]
     ],
     "extras": [
      [
       "量能温和放大（金叉日量比 > 1.0）",
       true,
-      "量比 1.11"
+      "量比 1.04"
      ],
      [
       "J<0 左侧试探预警（可先建试探仓）",
       false,
-      "J 71.3"
+      "J 36.8"
      ]
     ],
     "ok": false
@@ -60,28 +60,28 @@
       "conds": [
        [
         "创业板指仍在MA10上方",
-        true,
-        "收盘 2365.3 · MA10 2331.9"
+        false,
+        "收盘 2284.8 · MA10 2330.3"
        ],
        [
         "MACD较前一日走弱",
-        false,
-        "MACD 36.5（前 34.5）"
+        true,
+        "MACD 26.7（前 36.5）"
        ],
        [
         "KDJ K < D",
-        false,
-        "K 52.2 · D 42.7"
+        true,
+        "K 40.2 · D 41.9"
        ],
        [
         "站上MA10个股占比 ≤ 20%",
         false,
-        "80.8%"
+        "52.9%"
        ],
        [
         "当日上涨个股占比 ≤ 30%",
-        false,
-        "91.8%"
+        true,
+        "15.5%"
        ]
       ],
       "ok": false
@@ -91,28 +91,28 @@
       "conds": [
        [
         "创业板指仍在MA10上方",
-        true,
-        "收盘 2365.3 · MA10 2331.9"
+        false,
+        "收盘 2284.8 · MA10 2330.3"
        ],
        [
         "RSI ≥ 65",
         false,
-        "RSI 47.0"
+        "RSI 41.7"
        ],
        [
         "KDJ K ≥ 80",
         false,
-        "K 52.2"
+        "K 40.2"
        ],
        [
         "成交量 ≥ 前5日均量1.15倍",
         false,
-        "量比 1.11"
+        "量比 1.04"
        ],
        [
         "站上MA5个股占比较前一日下降",
-        false,
-        "今 80.3% · 昨 28.4%"
+        true,
+        "今 45.4% · 昨 80.3%"
        ]
       ],
       "ok": false
@@ -5374,6 +5374,18 @@
    "pct_above_ma5": 80.3,
    "pct_rsi_lt40": 3.0,
    "pct_up": 91.8,
+   "n": 1409,
+   "bottoming": false,
+   "crash": false
+  },
+  {
+   "date": "2026-12-22",
+   "idx_close": 2284.84,
+   "idx_ret": -3.4,
+   "pct_above_ma10": 52.9,
+   "pct_above_ma5": 45.4,
+   "pct_rsi_lt40": 6.3,
+   "pct_up": 15.5,
    "n": 1409,
    "bottoming": false,
    "crash": false
